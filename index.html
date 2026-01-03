@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>happy birthday keyzia</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  height:100vh;
+  background:radial-gradient(circle at top,#1e3c72,#0a1a33);
+  overflow:hidden;
+  color:white;
+}
+
+/* opening */
+#overlay{
+  position:fixed;
+  inset:0;
+  background:#000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:10;
+  animation:fadeOut 2s ease 3s forwards;
+}
+
+#overlay h1{
+  font-size:2em;
+  letter-spacing:2px;
+  opacity:0;
+  animation:fadeIn 2s ease forwards;
+}
+
+@keyframes fadeIn{
+  to{opacity:1}
+}
+@keyframes fadeOut{
+  to{opacity:0;visibility:hidden}
+}
+
+/* main */
+.container{
+  position:relative;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px;
+}
+
+/* typing text */
+#typing{
+  font-size:1.1em;
+  max-width:700px;
+  line-height:1.7;
+  margin-top:20px;
+  opacity:0;
+  animation:appear 2s ease 4s forwards;
+}
+
+@keyframes appear{
+  to{opacity:1}
+}
+
+/* candle */
+.candle{
+  margin-top:40px;
+  position:relative;
+  width:30px;
+  height:80px;
+  background:linear-gradient(#eee,#bbb);
+  border-radius:6px;
+}
+
+.flame{
+  position:absolute;
+  top:-30px;
+  left:50%;
+  transform:translateX(-50%);
+  width:20px;
+  height:30px;
+  background:radial-gradient(circle,#ffd700,#ff8c00);
+  border-radius:50% 50% 50% 50%;
+  animation:flicker .15s infinite alternate;
+}
+
+@keyframes flicker{
+  from{transform:translateX(-50%) scale(1)}
+  to{transform:translateX(-50%) scale(1.1)}
+}
+
+.smoke{
+  position:absolute;
+  top:-40px;
+  left:50%;
+  width:10px;
+  height:10px;
+  background:rgba(200,200,200,.6);
+  border-radius:50%;
+  animation:smoke 2s forwards;
+}
+
+@keyframes smoke{
+  to{
+    transform:translate(-50%,-60px) scale(3);
+    opacity:0;
+  }
+}
+
+/* flowers */
+.flower{
+  position:absolute;
+  top:-50px;
+  font-size:18px;
+  opacity:.6;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(360deg);
+  }
+}
+
+/* music icon */
+#musicBtn{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:rgba(255,255,255,.15);
+  backdrop-filter:blur(10px);
+  border-radius:50%;
+  width:50px;
+  height:50px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="overlay">
+  <h1>for keyzia monica</h1>
+</div>
+
+<div class="container">
+
+  <h2 style="letter-spacing:1px;">happy birthday</h2>
+
+  <div id="typing"></div>
+
+  <div class="candle" id="candle">
+    <div class="flame" id="flame"></div>
+  </div>
+
+</div>
+
+<div id="musicBtn">🎵</div>
+
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+/* typing text */
+const text = `keyzia monica,
+
+di hari ini, aku cuma ingin kamu tau satu hal.
+kehadiranmu itu tenang,
+tapi efeknya dalam.
+
+semoga semua doa baik
+pelan-pelan menemukan jalannya ke kamu.
+dan semoga bahagia
+selalu merasa pulang saat bersama kamu.
+
+happy birthday. 🤍`;
+
+let i = 0;
+const speed = 45;
+const typing = document.getElementById('typing');
+
+function typeText(){
+  if(i < text.length){
+    typing.innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeText, speed);
+  }
+}
+
+setTimeout(typeText, 4200);
+
+/* flowers */
+for(let i=0;i<15;i++){
+  const flower = document.createElement('div');
+  flower.className = 'flower';
+  flower.innerHTML = '🌸';
+  flower.style.left = Math.random()*100+'vw';
+  flower.style.animationDuration = 8 + Math.random()*5 + 's';
+  document.body.appendChild(flower);
+}
+
+/* music autoplay after interaction */
+const music = document.getElementById('music');
+const btn = document.getElementById('musicBtn');
+
+document.body.addEventListener('click',()=>{
+  music.play();
+},{once:true});
+
+btn.onclick = ()=>{
+  if(music.paused){
+    music.play();
+  }else{
+    music.pause();
+  }
+};
+
+/* blow candle */
+document.getElementById('candle').onclick = ()=>{
+  document.getElementById('flame').style.display='none';
+  const smoke = document.createElement('div');
+  smoke.className='smoke';
+  document.getElementById('candle').appendChild(smoke);
+};
+</script>
+
+</body>
+</html>
